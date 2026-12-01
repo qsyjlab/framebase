@@ -24,10 +24,12 @@ pnpm add element-plus @element-plus/icons-vue dayjs lodash-es sortablejs vue
 在应用入口（如 `main.ts`）按顺序引入样式：
 
 ```ts
+import 'element-plus/theme-chalk/index.css'
 import '@framebase/element-plus-pro-components/style.css'
 import '@framebase/element-plus-theme/style.css'
 ```
 
+> 组件库不再自动注入 Element Plus 的按需样式，Element Plus 的基础样式（全量或自行按需）需要在使用方引入。
 > 主题包 `@framebase/element-plus-theme` 是可选的，它为 Element Plus 与 Pro 组件提供了一致的视觉补充（卡片、表格、表单控件、下拉、分页等）。
 
 ## 主题包（单独使用）

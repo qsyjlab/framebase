@@ -6,8 +6,11 @@ Vue 3.5 + Element Plus 的业务级 ProComponents。组件保持独立使用，�
 
 ```ts
 import { ProForm, ProTable } from '@framebase/element-plus-pro-components'
+import 'element-plus/theme-chalk/index.css'
 import '@framebase/element-plus-pro-components/style.css'
 ```
+
+> 组件库不再自动注入 Element Plus 的按需样式，Element Plus 的基础样式（全量或自行按需）需要在使用方引入。
 
 如需使用配套的 Element Plus 全局视觉主题，在组件样式之前引入：
 

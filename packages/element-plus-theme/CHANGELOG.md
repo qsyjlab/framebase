@@ -1,5 +1,14 @@
 # @framebase/element-plus-theme
 
+## 0.2.2
+
+### Patch Changes
+
+- 主题细节修正
+  - `drawer`：`--el-drawer-padding-primary` 的兜底值由 `0px` 改为 `20px`。`--el-dialog-padding-primary` 仅在 `.el-dialog` 内部定义，drawer 中引用不会命中，此前会把抽屉主区域内边距清零
+  - `table`：移除「最后一行不显示底边框」规则，避免依赖外层圆角包边后末行缺线
+  - `dev` 脚本不再在启动前 `clean`，避免 watch 模式反复清空 `dist`
+
 ## 0.2.1
 
 ### Patch Changes
