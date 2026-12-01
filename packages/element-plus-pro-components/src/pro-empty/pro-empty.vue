@@ -172,20 +172,28 @@ const hasExtra = computed(() =>
   &__extra {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
     gap: 10px;
     margin-top: 20px;
   }
 
   &__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-height: 32px;
-    padding: 7px 15px;
+    padding: 0 15px;
     border: 1px solid var(--el-border-color, #dcdfe6);
     border-radius: var(--framebase-radius-md);
     background: var(--el-bg-color-overlay, #fff);
     color: var(--el-text-color-regular, #606266);
     cursor: pointer;
-    font: inherit;
+    font-family: inherit;
+    font-size: var(--el-font-size-base, 14px);
+    // 显式行高：ProTable 的 #empty 会被包进 .el-table__empty-text（line-height: 60px），
+    // 继承下来会把按钮撑成瘦高方块
+    line-height: 1;
 
     &.is-primary {
       border-color: var(--el-color-primary, #409eff);
