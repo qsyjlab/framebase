@@ -1,5 +1,12 @@
 # @framebase/element-plus-theme
 
+## 0.2.3
+
+### Patch Changes
+
+- fab0f20: 修正勾选框「趋近正圆」的视觉问题：`.el-checkbox` 的尺寸与圆角改为独立覆盖（18px + 3px 圆角），并使用 `html` 前缀提升特异性，避免被按需注入的 Element Plus 样式覆盖；勾选符号只调整宽高，保留 Element Plus 的居中定位。
+- fab0f20: `el-select` 下拉选中项由高饱和蓝底 + 蓝色文字改为淡底（`--el-color-primary-light-9`）+ 主文字色并保留加粗，降低选中态在深色下拉面板里的抢眼程度。
+
 ## 0.2.2
 
 ### Patch Changes

@@ -1,5 +1,18 @@
 # @framebase/element-plus-pro-components
 
+## 1.2.0
+
+### Minor Changes
+
+- f66a9dc: 新增 `useCrudTable` 业务编排 hook：把查询条件（`params`）、行选中（`selectedKeys` / `selectedRows`）、列定义与增删改查动作收拢到一处，泛型沿 `TRecord` / `TQuery` / `TFormModel` 贯通。内置二次确认、成功提示、并发保护、删除末行自动回上一页、批量删除后清空选中；`tableProps` 可直接 `v-bind` 到 `<ProTable>`，业务侧无需再自行声明 `params` 与选中态。
+- 098b5a1: 新增后台布局组件 `ProLayout`：内置 `side` / `top` / `topMix` / `sideMix` 四种导航模式，菜单、面包屑、标签栏、页脚、通知/全屏/主题/用户菜单与布局设置抽屉；布局状态由独立的 `ProLayoutStore` 管理（支持 `store` prop 在多个实例间共享，不使用库级全局单例），同时支持 `v-model:*` 受控用法。提供 `bindTheme` 主题变量绑定、`activeKey`/`activeTabKey` 等受控协议，以及 `logo`/`header`/`tabs`/`tabs-prefix`/`tabs-extra`/`menu-title`/`menu-extra`/`aside-menu`/`mobile-menu`/`footer`/`settings` 等细粒度插槽；布局用 flexbox 实现并明确内容区滚动归属。
+- 9270714: 新增 `ProPageContainer` 页面容器；扩展 `useProForm` 的查询参数管理能力；为 `useProTable` 增加可直接消费的响应式状态，并保留 1.1.x getter 作为兼容 API；修复 `ProTable` 在 KeepAlive 页面重新激活后自适应高度无法恢复的问题；`ProTable` 勾选列与序号列默认 `fixed: 'left'`（可通过 `rowSelection.fixed` / `indexBorder.fixed` 显式覆盖）。
+
+### Patch Changes
+
+- 72af7be: 构建产物不再注入 Element Plus 的按需样式（`import 'element-plus/es/components/<name>/style/css'`）。此前 47 个产物文件带这类 CSS 副作用导入，会让 SSR 环境（Node 直接加载 ESM）抛 `ERR_UNKNOWN_FILE_EXTENSION: .css`，同时强制使用方接受 Element Plus 的组件样式、破坏自定义主题。升级后请自行引入 `element-plus/theme-chalk/index.css` 或按需样式。
+- fba0c2a: 修复 `ProEmpty` 作为 `ProTable` / `ProList` 空状态时操作按钮被撑成瘦高方块的问题：`#empty` 的内容会被包进 `.el-table__empty-text`（`line-height: 60px`），按钮继承后高度异常。现给 `__action` 显式 `line-height: 1` 并改为 `inline-flex` 居中，`__extra` 增加 `align-items: center`。
+
 ## 1.1.3
 
 ### Patch Changes
